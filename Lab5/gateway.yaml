@@ -1,0 +1,30 @@
+openapi: 3.0.0
+
+info:
+  title: task-005-api
+  version: 1.0.0
+
+servers:
+- url: https://d5dodu52dfpr0er20kev.avjje9e3.apigw.yandexcloud.net
+paths:
+  /210526:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4edv1md1pqmjbptaoo1
+        payload_format_version: "0.1"
+
+  /api/rv/{text}:
+    parameters:
+      - name: text
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[a-z]+$'
+
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4edv1md1pqmjbptaoo1
+        payload_format_version: "0.1"

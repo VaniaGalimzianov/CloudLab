@@ -1,0 +1,50 @@
+openapi: 3.0.0
+
+info:
+  title: result4-api
+  version: 1.0.0
+
+servers:
+- url: https://d5dpaagpq5ral5s3375p.iwzqm34r.apigw.yandexcloud.net
+paths:
+  /:
+    get:
+      x-yc-apigateway-integration:
+        type: dummy
+        content:
+          '*': galimzianov_ivan
+        http_code: 200
+        http_headers:
+          Content-Type: text/plain; charset=UTF-8 
+          Access-Control-Allow-Origin: '*'
+
+  /result4:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etmdghqkgpd06eug0d
+        payload_format_version: "0.1"
+
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etmdghqkgpd06eug0d
+        payload_format_version: "0.1"
+
+    put:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etmdghqkgpd06eug0d
+        payload_format_version: "0.1"
+
+    delete:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etmdghqkgpd06eug0d
+        payload_format_version: "0.1"
+
+    options:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etmdghqkgpd06eug0d
+        payload_format_version: "0.1"
